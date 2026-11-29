@@ -966,7 +966,7 @@ dependencies = [
 [[package]]
 name = "vqm"
 version = "0.1.21"
-source = "git+https://github.com/martinbudden/crate-vector-quaternion-matrix#e47ef4f49a2ffff062763a796621b9f20ff00503"
+source = "git+https://github.com/martinbudden/crate-vector-quaternion-matrix#6de6c43f3037951f3f39bb776ca1cd926072d092"
 dependencies = [
  "derive_more",
  "libm",
