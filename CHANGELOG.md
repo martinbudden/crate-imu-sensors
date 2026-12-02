@@ -9,7 +9,7 @@ that is each release may contain incompatible API changes.
 
 Once the API has stabilized this project will adopt semantic versioning, the first release to do so will be `0.2.0`.
 
-## [0.1.9] - 2026-12-xx
+## [0.1.8] - 2026-12-02
 
 ### Added
 
@@ -17,13 +17,9 @@ Once the API has stabilized this project will adopt semantic versioning, the fir
 
 ### Changed
 
-- Updated to `vqm` `0.1.xx`.
-
-## [0.1.8] - 2026-11-21
-
-### Changed
-
-- Updated to `vqm` `0.1.21`.
+- Updated to `vqm` `0.1.22`.
+- Use `Vector3Ext` rather that `vector3_buf` for loading vectors from buffers.
+- Change `MaxSize` trait to use `storage` feature rather than `serde`.
 
 ## [0.1.7] - 2026-10-28
 
