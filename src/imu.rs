@@ -176,6 +176,9 @@ pub trait Imu {
         self.bus().bus_write_read(address, write, read).await
     }
 
+    /// Maximum sample rate before deterioration (eg loss of precision or excessive noise) occurs.
+    fn preferred_sample_rate_hz(&self) -> u32;
+
     async fn read_acc(&mut self) -> Result<(Vector3<f32>, Instant), ImuError>;
 
     async fn read_gyro(&mut self) -> Result<(Vector3<f32>, Instant), ImuError>;

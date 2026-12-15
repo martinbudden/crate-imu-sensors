@@ -207,6 +207,11 @@ impl<B: ImuBus> Imu for Bmi270<B> {
         &self.config
     }
 
+    fn preferred_sample_rate_hz(&self) -> u32 {
+        _ = self;
+        3200
+    }
+
     async fn read_acc(&mut self) -> Result<(Vector3<f32>, Instant), ImuError> {
         // For BMI270 SPI the first byte received is a dummy byte.
         let (acc, timestamp) = if self.bus.is_spi() {

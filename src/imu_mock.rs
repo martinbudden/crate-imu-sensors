@@ -71,6 +71,11 @@ impl<B: ImuBus> Imu for ImuMock<B> {
         &self.config
     }
 
+    fn preferred_sample_rate_hz(&self) -> u32 {
+        _ = self;
+        8000
+    }
+
     async fn read_acc(&mut self) -> Result<(Vector3<f32>, Instant), ImuError> {
         let mut buf = [0u8; 6];
         self.bus().read_registers(0, Reg::ACC_XL, &mut buf).await?;
@@ -161,6 +166,11 @@ impl<B: ImuBus> ImuMock<B> {
         let z = z_i16.to_le_bytes();
         let data = [x[0], x[1], y[0], y[1], z[0], z[1]];
         _ = self.bus().write_registers(0, Reg::GYRO_XL, &data).await;
+    }
+
+    pub fn max_preferred_sample_rate_hz(&self) -> u32 {
+        _ = self;
+        8000
     }
 
     /// Initialize IMU.

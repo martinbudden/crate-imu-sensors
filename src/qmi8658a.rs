@@ -99,6 +99,11 @@ impl<B: ImuBus> Imu for Qmi8658a<B> {
         &self.config
     }
 
+    fn preferred_sample_rate_hz(&self) -> u32 {
+        _ = self;
+        7172
+    }
+
     async fn read_acc(&mut self) -> Result<(Vector3<f32>, Instant), ImuError> {
         let mut buf = [0u8; 6];
         self.write_read(&[Reg::AX_L], &mut buf).await?;

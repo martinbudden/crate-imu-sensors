@@ -95,6 +95,11 @@ impl<B: ImuBus> Imu for Adxl375<B> {
         &self.config
     }
 
+    fn preferred_sample_rate_hz(&self) -> u32 {
+        _ = self;
+        800 // above 800 Hz we loose resolution.
+    }
+
     async fn read_acc(&mut self) -> Result<(Vector3<f32>, Instant), ImuError> {
         let mut buf = [0u8; 6];
         self.write_read(&[Reg::DATAX0], &mut buf).await?;

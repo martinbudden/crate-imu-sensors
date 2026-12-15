@@ -183,6 +183,11 @@ impl<B: ImuBus> Imu for Imu426xx<B> {
         &self.config
     }
 
+    fn preferred_sample_rate_hz(&self) -> u32 {
+        _ = self;
+        8000
+    }
+
     async fn read_acc(&mut self) -> Result<(Vector3<f32>, Instant), ImuError> {
         let mut buf = [0u8; 6];
         self.write_read(&[Reg::ACCEL_DATA_X1], &mut buf).await?;
