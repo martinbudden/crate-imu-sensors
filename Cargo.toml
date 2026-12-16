@@ -41,7 +41,7 @@ align = ["vqm?/align"]
 simd = ["vqm?/simd"]
 serde = ["dep:serde", "vqm?/serde", "nalgebra?/serde-serialize-no-std"]
 postcard = ["dep:postcard", "serde"]
-storage = ["dep:sequential-storage", "serde", "postcard"]
+sequential-storage = ["dep:sequential-storage", "serde", "postcard"]
 vqm = ["dep:vqm"]
 nalgebra = ["dep:nalgebra"]
 

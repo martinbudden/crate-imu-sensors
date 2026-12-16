@@ -45,13 +45,13 @@ EMBASSY_EXECUTOR_TASK_ARENA_SIZE = "32768"
 # Run using: 'cargo check-serde'
 check-serde = "check --no-default-features --features vqm,serde"
 check-postcard = "check --no-default-features --features vqm,postcard"
-check-storage = "check --no-default-features --features vqm,storage"
+check-storage = "check --no-default-features --features vqm,sequential-storage"
 
 test-vqm = "test --no-default-features --features std,vqm"
 test-nalgebra = "test --no-default-features --features std,nalgebra"
 test-serde = "test --no-default-features --features std,vqm,serde"
 test-postcard = "test --no-default-features --features std,vqm,postcard"
-test-storage = "test --no-default-features --features std,vqm,storage"
+test-storage = "test --no-default-features --features std,vqm,sequential-storage"
 
 test-host = "test --no-default-features --features vqm,std,libm"
 

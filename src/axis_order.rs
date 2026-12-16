@@ -9,7 +9,7 @@ type Vector3f32 = Vector3<f32>;
 use ::serde::{Deserialize, Serialize};
 #[cfg(feature = "postcard")]
 use postcard::experimental::max_size::MaxSize;
-#[cfg(feature = "storage")]
+#[cfg(feature = "sequential-storage")]
 use sequential_storage::map::PostcardValue;
 
 #[allow(missing_docs)]
@@ -59,7 +59,7 @@ pub enum AxisOrder {
                             //XPOS_YPOS_ZPOS_315 = YNEG_XPOS_ZPOS_45,
 }
 
-#[cfg(feature = "storage")]
+#[cfg(feature = "sequential-storage")]
 impl PostcardValue<'_> for AxisOrder {}
 
 impl AxisOrder {

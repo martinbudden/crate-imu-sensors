@@ -4,7 +4,7 @@ use super::AxisOrder;
 use ::serde::{Deserialize, Serialize};
 #[cfg(feature = "postcard")]
 use postcard::experimental::max_size::MaxSize;
-#[cfg(feature = "storage")]
+#[cfg(feature = "sequential-storage")]
 use sequential_storage::map::PostcardValue;
 
 // Imu configuration, set on construction and read-only thereafter
@@ -22,7 +22,7 @@ pub struct ImuDeviceConfig {
     pub flags: u8,
 }
 
-#[cfg(feature = "storage")]
+#[cfg(feature = "sequential-storage")]
 impl PostcardValue<'_> for ImuDeviceConfig {}
 
 impl Default for ImuDeviceConfig {
@@ -126,7 +126,7 @@ mod test_traits {
     fn is_serde<T: Serialize + for<'a> Deserialize<'a>>() {}
     #[cfg(feature = "postcard")]
     fn is_postcard<T: MaxSize>() {}
-    #[cfg(feature = "storage")]
+    #[cfg(feature = "sequential-storage")]
     fn is_storage<T: MaxSize>() {}
 
     #[test]
@@ -136,7 +136,7 @@ mod test_traits {
         is_serde::<ImuDeviceConfig>();
         #[cfg(feature = "postcard")]
         is_postcard::<ImuDeviceConfig>();
-        #[cfg(feature = "storage")]
+        #[cfg(feature = "sequential-storage")]
         is_storage::<ImuDeviceConfig>();
     }
 }
