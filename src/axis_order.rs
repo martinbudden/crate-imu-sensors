@@ -5,18 +5,19 @@ use nalgebra::Vector3;
 use vqm::Vector3;
 
 type Vector3f32 = Vector3<f32>;
-
 #[cfg(feature = "serde")]
 use ::serde::{Deserialize, Serialize};
+#[cfg(feature = "postcard")]
+use postcard::experimental::max_size::MaxSize;
 #[cfg(feature = "storage")]
-use {postcard::experimental::max_size::MaxSize, sequential_storage::map::PostcardValue};
+use sequential_storage::map::PostcardValue;
 
 #[allow(missing_docs)]
 #[allow(non_camel_case_types)]
 #[repr(u8)]
 #[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
 #[cfg_attr(feature = "serde", derive(Serialize, Deserialize))]
-#[cfg_attr(feature = "storage", derive(MaxSize))]
+#[cfg_attr(feature = "postcard", derive(MaxSize))]
 pub enum AxisOrder {
     #[default]
     XPOS_YPOS_ZPOS = 0,
@@ -270,16 +271,16 @@ mod test_traits {
     fn is_full<T: Sized + Send + Sync + Unpin + Copy + Clone + Default + PartialEq>() {}
     #[cfg(feature = "serde")]
     fn is_serde<T: Serialize + for<'a> Deserialize<'a>>() {}
-    #[cfg(feature = "storage")]
-    fn is_storage<T: MaxSize + for<'a> PostcardValue<'a>>() {}
+    #[cfg(feature = "postcard")]
+    fn is_postcard<T: MaxSize>() {}
 
     #[test]
     fn normal_types() {
         is_full::<AxisOrder>();
         #[cfg(feature = "serde")]
         is_serde::<AxisOrder>();
-        #[cfg(feature = "storage")]
-        is_storage::<AxisOrder>();
+        #[cfg(feature = "postcard")]
+        is_postcard::<AxisOrder>();
     }
 }
 

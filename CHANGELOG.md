@@ -14,6 +14,16 @@ Once the API has stabilized this project will adopt semantic versioning, the fir
 ### Added
 
 - `preferred_sample_rate_hz` function to `Imu` trait.
+- `thumbv6m-none-eabi` target to `config.toml`
+- `postcard` feature.
+
+### Changed
+
+- moved `MaxSize` trait out of `storage` feature into `postcard` feature.
+
+### Removed
+
+- `storage` feature.
 
 ## [0.1.8] - 2026-12-02
 

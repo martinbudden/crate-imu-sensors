@@ -2,17 +2,36 @@
 # Automatically compile for the RP2350 core when running generic 'cargo build'
 #target = "thumbv8m.main-none-eabihf"
 
-# Configuration for RP2040
-[target.thumbv6m-none-eabi]
+# -----------------------------------------------------------------------------
+# Configuration for Cortex-M0plus
+# Devices like: RP2040
+# -----------------------------------------------------------------------------
+[target."thumbv6m-none-eabi"]
 runner = "probe-rs run --chip RP2040"
 rustflags = ["-C", "link-arg=-Tlink.x"]
-# Configuration for RP2350
-[target.thumbv8m.main-none-eabihf]
+
+# -----------------------------------------------------------------------------
+# Configuration for Cortex-M4F / Cortex-M7F (Single-Precision FPUs)
+# Devices like: STM32F4, STM32F7 (SP variants), NXP Kinetis K64
+# -----------------------------------------------------------------------------
+[target."thumbv7em-none-eabihf"]
+rustflags = [
+    "-C", "target-cpu=cortex-m4",
+    "-C", "llvm-args=--inline-threshold=250",
+    "-C", "link-arg=-Tlink.x",
+    "-C", "link-arg=-Tdefmt.x",
+]
+
+# -----------------------------------------------------------------------------
+# Configuration for Cortex-M33 (Modern Armv8-M with FPU)
+# Devices like: Nordic nRF5340, STM32U5, LPC55S69, RP2350
+# -----------------------------------------------------------------------------
+[target."thumbv8m.main-none-eabihf"]
 runner = "probe-rs run --chip RP2350"
 rustflags = ["-C", "link-args=-Tlink.x -Tdefmt.x", "-C", "no-vectorize-loops"]
 
 # Configuration for ESP32 S3
-[target.xtensa-esp32s3-none-elf]
+[target."xtensa-esp32s3-none-elf"]
 runner = "espflash flash --monitor"
 
 [fallback]
@@ -25,11 +44,13 @@ EMBASSY_EXECUTOR_TASK_ARENA_SIZE = "32768"
 [alias]
 # Run using: 'cargo check-serde'
 check-serde = "check --no-default-features --features vqm,serde"
+check-postcard = "check --no-default-features --features vqm,postcard"
 check-storage = "check --no-default-features --features vqm,storage"
 
 test-vqm = "test --no-default-features --features std,vqm"
 test-nalgebra = "test --no-default-features --features std,nalgebra"
 test-serde = "test --no-default-features --features std,vqm,serde"
+test-postcard = "test --no-default-features --features std,vqm,postcard"
 test-storage = "test --no-default-features --features std,vqm,storage"
 
 test-host = "test --no-default-features --features vqm,std,libm"

@@ -2,13 +2,15 @@ use super::AxisOrder;
 
 #[cfg(feature = "serde")]
 use ::serde::{Deserialize, Serialize};
+#[cfg(feature = "postcard")]
+use postcard::experimental::max_size::MaxSize;
 #[cfg(feature = "storage")]
-use {postcard::experimental::max_size::MaxSize, sequential_storage::map::PostcardValue};
+use sequential_storage::map::PostcardValue;
 
 // Imu configuration, set on construction and read-only thereafter
 #[derive(Clone, Copy, Debug, PartialEq)]
 #[cfg_attr(feature = "serde", derive(Serialize, Deserialize))]
-#[cfg_attr(feature = "storage", derive(MaxSize))]
+#[cfg_attr(feature = "postcard", derive(MaxSize))]
 pub struct ImuDeviceConfig {
     pub gyro_id_msp: u16,
     pub acc_id_msp: u16,
@@ -122,14 +124,18 @@ mod test_traits {
     fn is_full<T: Sized + Send + Sync + Unpin + Copy + Clone + Default + PartialEq>() {}
     #[cfg(feature = "serde")]
     fn is_serde<T: Serialize + for<'a> Deserialize<'a>>() {}
+    #[cfg(feature = "postcard")]
+    fn is_postcard<T: MaxSize>() {}
     #[cfg(feature = "storage")]
-    fn is_storage<T: MaxSize + for<'a> PostcardValue<'a>>() {}
+    fn is_storage<T: MaxSize>() {}
 
     #[test]
     fn normal_types() {
         is_full::<ImuDeviceConfig>();
         #[cfg(feature = "serde")]
         is_serde::<ImuDeviceConfig>();
+        #[cfg(feature = "postcard")]
+        is_postcard::<ImuDeviceConfig>();
         #[cfg(feature = "storage")]
         is_storage::<ImuDeviceConfig>();
     }
